@@ -1,3 +1,63 @@
 <resources>
     <string name="app_name">PetSalud</string>
+
+    <string name="menu_mascotas">Mis mascotas</string>
+    <string name="menu_nueva_mascota">Nueva mascota</string>
+    <string name="menu_tratamiento">Nuevo tratamiento</string>
+
+    <string name="inicio_titulo">PetSalud</string>
+    <string name="btn_ir_mascotas">Mis mascotas</string>
+    <string name="btn_ir_registro">Registrar mascota</string>
+    <string name="btn_ir_tratamiento">Nuevo tratamiento</string>
+
+    <string name="btn_guardar">Guardar</string>
+    <string name="error_campo_vacio">Este campo es obligatorio</string>
+
+    <string name="titulo_registro">Registrar mascota</string>
+    <string name="label_nombre">Nombre</string>
+    <string name="hint_nombre">Ejemplo: Rocky</string>
+    <string name="label_especie">Especie</string>
+    <string name="label_raza">Raza</string>
+    <string name="hint_raza">Ejemplo: Labrador</string>
+    <string name="label_sexo">Sexo</string>
+    <string name="sexo_macho">Macho</string>
+    <string name="sexo_hembra">Hembra</string>
+    <string name="label_peso">Peso (kg)</string>
+    <string name="hint_peso">Ejemplo: 12.5</string>
+    <string name="error_sexo">Selecciona el sexo de la mascota</string>
+    <string name="msg_mascota_guardada">Mascota validada correctamente</string>
+    <string-array name="especies">
+        <item>Perro</item>
+        <item>Gato</item>
+        <item>Ave</item>
+        <item>Conejo</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string name="titulo_tratamiento">Nuevo tratamiento</string>
+    <string name="label_mascota">Mascota</string>
+    <string name="label_medicamento">Medicamento</string>
+    <string name="hint_medicamento">Ejemplo: Amoxicilina</string>
+    <string name="label_dosis">Dosis</string>
+    <string name="hint_dosis">Ejemplo: 1 tableta</string>
+    <string name="label_frecuencia">Frecuencia</string>
+    <string name="sw_recordatorio">Activar recordatorios</string>
+    <string name="cb_con_alimento">Administrar con alimento</string>
+    <string name="msg_tratamiento_guardado">Tratamiento validado correctamente</string>
+    <string-array name="frecuencias">
+        <item>Cada 6 horas</item>
+        <item>Cada 8 horas</item>
+        <item>Cada 12 horas</item>
+        <item>Cada 24 horas</item>
+    </string-array>
+
+    <string name="titulo_mascotas">Mis mascotas</string>
+    <string name="titulo_detalle">Detalle de la mascota</string>
+    <string name="fila_especie_raza">%1$s - %2$s</string>
+    <string name="fila_edad_peso">%1$s - %2$.1f kg</string>
+    <string name="detalle_especie">Especie: %1$s</string>
+    <string name="detalle_raza">Raza: %1$s</string>
+    <string name="detalle_sexo">Sexo: %1$s</string>
+    <string name="detalle_edad">Edad: %1$s</string>
+    <string name="detalle_peso">Peso: %1$.2f kg</string>
 </resources>
