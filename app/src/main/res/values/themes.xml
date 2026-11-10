@@ -1,3 +1,32 @@
 <resources>
-    <style name="Theme.PetSalud" parent="Theme.AppCompat.Light.DarkActionBar" />
+    <style name="Theme.PetSalud" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/teal_primario</item>
+        <item name="colorPrimaryDark">@color/teal_oscuro</item>
+        <item name="colorAccent">@color/teal_primario</item>
+        <item name="android:windowBackground">@color/fondo_claro</item>
+    </style>
+
+    <style name="Etiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/teal_oscuro</item>
+    </style>
+
+    <style name="BotonTeal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:backgroundTint">@color/teal_primario</item>
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+
+    <style name="BotonBlanco">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:backgroundTint">@color/blanco</item>
+        <item name="android:textColor">@color/teal_oscuro</item>
+    </style>
 </resources>

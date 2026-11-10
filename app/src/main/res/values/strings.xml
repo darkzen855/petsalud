@@ -60,4 +60,5 @@
     <string name="detalle_sexo">Sexo: %1$s</string>
     <string name="detalle_edad">Edad: %1$s</string>
     <string name="detalle_peso">Peso: %1$.2f kg</string>
+    <string name="inicio_subtitulo">Cuida a tus mascotas en un solo lugar</string>
 </resources>
