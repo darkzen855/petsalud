@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/blanco"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/Etiqueta"
+            android:layout_marginTop="0dp"
             android:text="@string/label_mascota" />
 
         <Spinner
@@ -20,8 +22,7 @@
             android:layout_height="48dp" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/Etiqueta"
             android:text="@string/label_medicamento" />
 
         <EditText
@@ -33,8 +34,7 @@
             android:inputType="text" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/Etiqueta"
             android:text="@string/label_dosis" />
 
         <EditText
@@ -46,8 +46,7 @@
             android:inputType="text" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/Etiqueta"
             android:text="@string/label_frecuencia" />
 
         <Spinner
@@ -59,6 +58,7 @@
             android:id="@+id/swRecordatorio"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginTop="12dp"
             android:text="@string/sw_recordatorio" />
 
         <CheckBox
@@ -69,8 +69,8 @@
 
         <Button
             android:id="@+id/btnGuardarTratamiento"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/BotonTeal"
+            android:layout_marginTop="24dp"
             android:text="@string/btn_guardar" />
     </LinearLayout>
 </ScrollView>

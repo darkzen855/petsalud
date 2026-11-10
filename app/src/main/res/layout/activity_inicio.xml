@@ -2,9 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/teal_primario"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="32dp">
 
     <TextView
         android:id="@+id/tvInicioTitulo"
@@ -12,23 +13,32 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/inicio_titulo"
-        android:textSize="32sp" />
+        android:textColor="@color/blanco"
+        android:textSize="40sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvInicioSubtitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
+        android:gravity="center"
+        android:text="@string/inicio_subtitulo"
+        android:textColor="@color/blanco"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/btnIrMascotas"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/BotonBlanco"
         android:text="@string/btn_ir_mascotas" />
 
     <Button
         android:id="@+id/btnIrRegistro"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/BotonBlanco"
         android:text="@string/btn_ir_registro" />
 
     <Button
         android:id="@+id/btnIrTratamiento"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/BotonBlanco"
         android:text="@string/btn_ir_tratamiento" />
 </LinearLayout>
