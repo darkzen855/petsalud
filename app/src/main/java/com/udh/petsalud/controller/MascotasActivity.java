@@ -1,0 +1,45 @@
+package com.udh.petsalud.controller;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.udh.petsalud.R;
+import com.udh.petsalud.model.Mascota;
+import com.udh.petsalud.model.MascotaRepositorio;
+import com.udh.petsalud.view.MascotaAdapter;
+
+public class MascotasActivity extends BaseActivity {
+
+    public static final String EXTRA_NOMBRE = "extra_nombre";
+    public static final String EXTRA_ESPECIE = "extra_especie";
+    public static final String EXTRA_RAZA = "extra_raza";
+    public static final String EXTRA_SEXO = "extra_sexo";
+    public static final String EXTRA_EDAD = "extra_edad";
+    public static final String EXTRA_PESO = "extra_peso";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_mascotas);
+        setTitle(R.string.titulo_mascotas);
+
+        RecyclerView rvMascotas = findViewById(R.id.rvMascotas);
+        rvMascotas.setLayoutManager(new LinearLayoutManager(this));
+        rvMascotas.setAdapter(new MascotaAdapter(
+                MascotaRepositorio.obtenerMascotasEjemplo(), this::abrirDetalle));
+    }
+
+    private void abrirDetalle(Mascota m) {
+        Intent intent = new Intent(this, DetalleMascotaActivity.class);
+        intent.putExtra(EXTRA_NOMBRE, m.getNombre());
+        intent.putExtra(EXTRA_ESPECIE, m.getEspecie());
+        intent.putExtra(EXTRA_RAZA, m.getRaza());
+        intent.putExtra(EXTRA_SEXO, m.getSexo());
+        intent.putExtra(EXTRA_EDAD, m.getEdad());
+        intent.putExtra(EXTRA_PESO, m.getPesoKg());
+        startActivity(intent);
+    }
+}
