@@ -2,6 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:background="@color/blanco"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -9,6 +11,7 @@
         android:id="@+id/tvNombreMascota"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColor="@color/teal_oscuro"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -22,5 +25,6 @@
         android:id="@+id/tvEdadPeso"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColor="@color/texto_secundario"
         android:textSize="14sp" />
 </LinearLayout>
