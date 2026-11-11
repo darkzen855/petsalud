@@ -2,7 +2,9 @@ package com.udh.petsalud.controller;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -40,7 +42,9 @@ public class MascotasActivity extends BaseActivity {
 
     private void cargarMascotas() {
         rvMascotas.setAdapter(new MascotaAdapter(
-                MascotaRepositorio.obtenerMascotasEjemplo(), this::abrirDetalle));
+                MascotaRepositorio.obtenerMascotasEjemplo(),
+                this::abrirDetalle,
+                this::confirmarEliminar));
     }
 
     private void abrirDetalle(Mascota m) {
@@ -52,5 +56,18 @@ public class MascotasActivity extends BaseActivity {
         intent.putExtra(EXTRA_EDAD, m.getEdad());
         intent.putExtra(EXTRA_PESO, m.getPesoKg());
         startActivity(intent);
+    }
+
+    private void confirmarEliminar(Mascota m) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.titulo_eliminar)
+                .setMessage(getString(R.string.msg_confirmar_eliminar, m.getNombre()))
+                .setPositiveButton(R.string.btn_eliminar, (dialog, which) -> {
+                    MascotaRepositorio.eliminar(m);
+                    Toast.makeText(this, R.string.msg_mascota_eliminada, Toast.LENGTH_SHORT).show();
+                    cargarMascotas();
+                })
+                .setNegativeButton(R.string.btn_cancelar, null)
+                .show();
     }
 }

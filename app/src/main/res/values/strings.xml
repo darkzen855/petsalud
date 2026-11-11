@@ -62,4 +62,9 @@
     <string name="detalle_peso">Peso: %1$.2f kg</string>
     <string name="inicio_subtitulo">Cuida a tus mascotas en un solo lugar</string>
     <string name="edad_no_registrada">No registrada</string>
+    <string name="titulo_eliminar">Eliminar mascota</string>
+    <string name="msg_confirmar_eliminar">¿Seguro que quieres eliminar a %1$s?</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="msg_mascota_eliminada">Mascota eliminada</string>
 </resources>

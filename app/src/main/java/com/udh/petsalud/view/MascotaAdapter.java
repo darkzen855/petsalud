@@ -8,10 +8,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.List;
-
 import com.udh.petsalud.R;
 import com.udh.petsalud.model.Mascota;
+
+import java.util.List;
 
 public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaViewHolder> {
 
@@ -19,12 +19,19 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
         void onMascotaClick(Mascota mascota);
     }
 
+    public interface OnMascotaLongClickListener {
+        void onMascotaLongClick(Mascota mascota);
+    }
+
     private final List<Mascota> mascotas;
     private final OnMascotaClickListener listener;
+    private final OnMascotaLongClickListener longListener;
 
-    public MascotaAdapter(List<Mascota> mascotas, OnMascotaClickListener listener) {
+    public MascotaAdapter(List<Mascota> mascotas, OnMascotaClickListener listener,
+                          OnMascotaLongClickListener longListener) {
         this.mascotas = mascotas;
         this.listener = listener;
+        this.longListener = longListener;
     }
 
     @NonNull
@@ -43,7 +50,12 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
                 .getString(R.string.fila_especie_raza, m.getEspecie(), m.getRaza()));
         holder.tvEdadPeso.setText(holder.itemView.getContext()
                 .getString(R.string.fila_edad_peso, m.getEdad(), m.getPesoKg()));
+
         holder.itemView.setOnClickListener(v -> listener.onMascotaClick(m));
+        holder.itemView.setOnLongClickListener(v -> {
+            longListener.onMascotaLongClick(m);
+            return true;
+        });
     }
 
     @Override
