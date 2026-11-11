@@ -20,14 +20,25 @@ public class MascotasActivity extends BaseActivity {
     public static final String EXTRA_EDAD = "extra_edad";
     public static final String EXTRA_PESO = "extra_peso";
 
+    private RecyclerView rvMascotas;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mascotas);
         setTitle(R.string.titulo_mascotas);
 
-        RecyclerView rvMascotas = findViewById(R.id.rvMascotas);
+        rvMascotas = findViewById(R.id.rvMascotas);
         rvMascotas.setLayoutManager(new LinearLayoutManager(this));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarMascotas();
+    }
+
+    private void cargarMascotas() {
         rvMascotas.setAdapter(new MascotaAdapter(
                 MascotaRepositorio.obtenerMascotasEjemplo(), this::abrirDetalle));
     }

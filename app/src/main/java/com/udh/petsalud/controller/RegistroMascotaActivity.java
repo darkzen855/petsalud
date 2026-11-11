@@ -9,6 +9,8 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.udh.petsalud.R;
+import com.udh.petsalud.model.Mascota;
+import com.udh.petsalud.model.MascotaRepositorio;
 
 public class RegistroMascotaActivity extends BaseActivity {
 
@@ -56,7 +58,28 @@ public class RegistroMascotaActivity extends BaseActivity {
         }
         if (hayError) return;
 
-        Toast.makeText(this, R.string.msg_mascota_guardada, Toast.LENGTH_LONG).show();
+        double peso;
+        try {
+            peso = Double.parseDouble(etPeso.getText().toString().trim());
+        } catch (NumberFormatException e) {
+            etPeso.setError(getString(R.string.error_campo_vacio));
+            return;
+        }
+
+        String sexo = rgSexo.getCheckedRadioButtonId() == R.id.rbMacho
+                ? getString(R.string.sexo_macho)
+                : getString(R.string.sexo_hembra);
+
+        Mascota nueva = new Mascota(
+                etNombre.getText().toString().trim(),
+                spEspecie.getSelectedItem().toString(),
+                etRaza.getText().toString().trim(),
+                sexo,
+                getString(R.string.edad_no_registrada),
+                peso);
+
+        MascotaRepositorio.agregar(nueva);
+        Toast.makeText(this, R.string.msg_mascota_guardada, Toast.LENGTH_SHORT).show();
         finish();
     }
 }
