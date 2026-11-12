@@ -67,4 +67,6 @@
     <string name="btn_eliminar">Eliminar</string>
     <string name="btn_cancelar">Cancelar</string>
     <string name="msg_mascota_eliminada">Mascota eliminada</string>
+    <string name="label_edad">Edad</string>
+    <string name="hint_edad">Ejemplo: 3 años</string>
 </resources>
