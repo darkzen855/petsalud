@@ -10,18 +10,21 @@
         android:theme="@style/Theme.PetSalud">
 
         <activity
-            android:name=".controller.InicioActivity"
+            android:name=".controller.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".controller.InicioActivity" />
         <activity android:name=".controller.MascotasActivity" />
         <activity android:name=".controller.DetalleMascotaActivity" />
         <activity android:name=".controller.RegistroMascotaActivity" />
         <activity android:name=".controller.TratamientoActivity" />
         <activity android:name=".controller.TratamientosActivity" />
         <activity android:name=".controller.RegistroUsuarioActivity" />
+
     </application>
 </manifest>
