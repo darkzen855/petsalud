@@ -21,5 +21,6 @@
         <activity android:name=".controller.DetalleMascotaActivity" />
         <activity android:name=".controller.RegistroMascotaActivity" />
         <activity android:name=".controller.TratamientoActivity" />
+        <activity android:name=".controller.TratamientosActivity" />
     </application>
 </manifest>
