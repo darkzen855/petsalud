@@ -43,7 +43,8 @@
     <string name="label_frecuencia">Frecuencia</string>
     <string name="sw_recordatorio">Activar recordatorios</string>
     <string name="cb_con_alimento">Administrar con alimento</string>
-    <string name="msg_tratamiento_guardado">Tratamiento validado correctamente</string>
+    <string name="msg_tratamiento_guardado">Tratamiento guardado correctamente</string>
+    <string name="error_sin_mascotas">Primero registra una mascota</string>
     <string-array name="frecuencias">
         <item>Cada 6 horas</item>
         <item>Cada 8 horas</item>

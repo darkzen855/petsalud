@@ -14,7 +14,7 @@ import com.udh.petsalud.model.MascotaRepositorio;
 
 public class RegistroMascotaActivity extends BaseActivity {
 
-    private EditText etNombre, etRaza, etPeso;
+    private EditText etNombre, etRaza, etPeso, etEdad;
     private Spinner spEspecie;
     private RadioGroup rgSexo;
 
@@ -27,6 +27,7 @@ public class RegistroMascotaActivity extends BaseActivity {
         etNombre = findViewById(R.id.etNombre);
         etRaza = findViewById(R.id.etRaza);
         etPeso = findViewById(R.id.etPeso);
+        etEdad = findViewById(R.id.etEdad);
         spEspecie = findViewById(R.id.spEspecie);
         rgSexo = findViewById(R.id.rgSexo);
         Button btnGuardar = findViewById(R.id.btnGuardar);
@@ -52,6 +53,8 @@ public class RegistroMascotaActivity extends BaseActivity {
         if (estaVacio(etNombre)) hayError = true;
         if (estaVacio(etRaza)) hayError = true;
         if (estaVacio(etPeso)) hayError = true;
+        if (estaVacio(etEdad)) hayError = true;
+
         if (rgSexo.getCheckedRadioButtonId() == -1) {
             Toast.makeText(this, R.string.error_sexo, Toast.LENGTH_SHORT).show();
             hayError = true;
@@ -75,7 +78,7 @@ public class RegistroMascotaActivity extends BaseActivity {
                 spEspecie.getSelectedItem().toString(),
                 etRaza.getText().toString().trim(),
                 sexo,
-                getString(R.string.edad_no_registrada),
+                etEdad.getText().toString().trim(),
                 peso);
 
         MascotaRepositorio.agregar(nueva);

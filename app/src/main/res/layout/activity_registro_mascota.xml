@@ -44,6 +44,17 @@
             android:hint="@string/hint_raza"
             android:importantForAutofill="no"
             android:inputType="text" />
+        <TextView
+            style="@style/Etiqueta"
+            android:text="@string/label_edad" />
+
+        <EditText
+            android:id="@+id/etEdad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_edad"
+            android:importantForAutofill="no"
+            android:inputType="text" />
 
         <TextView
             style="@style/Etiqueta"

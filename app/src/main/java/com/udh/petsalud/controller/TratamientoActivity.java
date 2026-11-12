@@ -3,17 +3,23 @@ package com.udh.petsalud.controller;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Switch;
 import android.widget.Toast;
 
 import com.udh.petsalud.R;
 import com.udh.petsalud.model.MascotaRepositorio;
+import com.udh.petsalud.model.Tratamiento;
+import com.udh.petsalud.model.TratamientoRepositorio;
 
 public class TratamientoActivity extends BaseActivity {
 
     private EditText etMedicamento, etDosis;
     private Spinner spMascota, spFrecuencia;
+    private Switch swRecordatorio;
+    private CheckBox cbConAlimento;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +31,8 @@ public class TratamientoActivity extends BaseActivity {
         etDosis = findViewById(R.id.etDosis);
         spMascota = findViewById(R.id.spMascota);
         spFrecuencia = findViewById(R.id.spFrecuencia);
+        swRecordatorio = findViewById(R.id.swRecordatorio);
+        cbConAlimento = findViewById(R.id.cbConAlimento);
         Button btnGuardar = findViewById(R.id.btnGuardarTratamiento);
 
         ArrayAdapter<String> adapterMascotas = new ArrayAdapter<>(
@@ -52,8 +60,21 @@ public class TratamientoActivity extends BaseActivity {
         boolean hayError = false;
         if (estaVacio(etMedicamento)) hayError = true;
         if (estaVacio(etDosis)) hayError = true;
+        if (spMascota.getSelectedItem() == null) {
+            Toast.makeText(this, R.string.error_sin_mascotas, Toast.LENGTH_SHORT).show();
+            hayError = true;
+        }
         if (hayError) return;
 
+        Tratamiento tratamiento = new Tratamiento(
+                spMascota.getSelectedItem().toString(),
+                etMedicamento.getText().toString().trim(),
+                etDosis.getText().toString().trim(),
+                spFrecuencia.getSelectedItem().toString(),
+                swRecordatorio.isChecked(),
+                cbConAlimento.isChecked());
+
+        TratamientoRepositorio.agregar(tratamiento);
         Toast.makeText(this, R.string.msg_tratamiento_guardado, Toast.LENGTH_LONG).show();
         finish();
     }
