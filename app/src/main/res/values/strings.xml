@@ -80,4 +80,16 @@
     <string name="msg_tratamiento_eliminado">Tratamiento eliminado</string>
     <string name="menu_tratamientos">Mis tratamientos</string>
     <string name="btn_ir_tratamientos">Mis tratamientos</string>
+
+    <string name="titulo_crear_cuenta">Crear cuenta</string>
+    <string name="hint_nombre_usuario">Tu nombre</string>
+    <string name="label_correo">Correo</string>
+    <string name="hint_correo">ejemplo@correo.com</string>
+    <string name="label_clave">Contraseña</string>
+    <string name="hint_clave">Mínimo 6 caracteres</string>
+    <string name="btn_crear_cuenta">Crear cuenta</string>
+    <string name="error_correo_invalido">Escribe un correo válido</string>
+    <string name="error_clave_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_correo_existe">Ese correo ya está registrado</string>
+    <string name="msg_cuenta_creada">Cuenta creada. Ya puedes iniciar sesión</string>
 </resources>
