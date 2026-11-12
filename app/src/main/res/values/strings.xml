@@ -92,4 +92,10 @@
     <string name="error_clave_corta">La contraseña debe tener al menos 6 caracteres</string>
     <string name="error_correo_existe">Ese correo ya está registrado</string>
     <string name="msg_cuenta_creada">Cuenta creada. Ya puedes iniciar sesión</string>
+
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="btn_iniciar_sesion">Iniciar sesión</string>
+    <string name="btn_ir_crear_cuenta">Crear cuenta nueva</string>
+    <string name="error_credenciales">Correo o contraseña incorrectos</string>
+    <string name="msg_bienvenida">Bienvenido, %1$s</string>
 </resources>

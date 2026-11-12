@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/teal_primario"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/tvLoginTitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
+        android:text="@string/inicio_titulo"
+        android:textColor="@color/blanco"
+        android:textSize="40sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/blanco"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/Etiqueta"
+            android:layout_marginTop="0dp"
+            android:text="@string/label_correo" />
+
+        <EditText
+            android:id="@+id/etCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_correo"
+            android:importantForAutofill="no"
+            android:inputType="textEmailAddress" />
+
+        <TextView
+            style="@style/Etiqueta"
+            android:text="@string/label_clave" />
+
+        <EditText
+            android:id="@+id/etClave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_clave"
+            android:importantForAutofill="no"
+            android:inputType="textPassword" />
+
+        <Button
+            android:id="@+id/btnIniciarSesion"
+            style="@style/BotonTeal"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_iniciar_sesion" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnIrCrearCuenta"
+        style="@style/BotonBlanco"
+        android:text="@string/btn_ir_crear_cuenta" />
+</LinearLayout>
