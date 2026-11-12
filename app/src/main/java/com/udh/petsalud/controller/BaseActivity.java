@@ -26,6 +26,9 @@ public abstract class BaseActivity extends AppCompatActivity {
         } else if (id == R.id.action_nueva_mascota) {
             startActivity(new Intent(this, RegistroMascotaActivity.class));
             return true;
+        } else if (id == R.id.action_tratamientos) {
+            startActivity(new Intent(this, TratamientosActivity.class));
+            return true;
         } else if (id == R.id.action_tratamiento) {
             startActivity(new Intent(this, TratamientoActivity.class));
             return true;

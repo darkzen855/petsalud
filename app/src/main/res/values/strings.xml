@@ -78,4 +78,6 @@
     <string name="titulo_eliminar_tratamiento">Eliminar tratamiento</string>
     <string name="confirmar_eliminar_tratamiento">¿Seguro que quieres eliminar %1$s?</string>
     <string name="msg_tratamiento_eliminado">Tratamiento eliminado</string>
+    <string name="menu_tratamientos">Mis tratamientos</string>
+    <string name="btn_ir_tratamientos">Mis tratamientos</string>
 </resources>

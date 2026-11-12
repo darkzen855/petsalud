@@ -7,6 +7,9 @@
         android:id="@+id/action_nueva_mascota"
         android:title="@string/menu_nueva_mascota" />
     <item
+        android:id="@+id/action_tratamientos"
+        android:title="@string/menu_tratamientos" />
+    <item
         android:id="@+id/action_tratamiento"
         android:title="@string/menu_tratamiento" />
 </menu>
