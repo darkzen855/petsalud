@@ -1,6 +1,7 @@
 package com.udh.petsalud.model;
 
 public class Mascota {
+    private final long id;
     private final String nombre;
     private final String especie;
     private final String raza;
@@ -8,7 +9,8 @@ public class Mascota {
     private final String edad;
     private final double pesoKg;
 
-    public Mascota(String nombre, String especie, String raza, String sexo, String edad, double pesoKg) {
+    public Mascota(long id, String nombre, String especie, String raza, String sexo, String edad, double pesoKg) {
+        this.id = id;
         this.nombre = nombre;
         this.especie = especie;
         this.raza = raza;
@@ -17,6 +19,11 @@ public class Mascota {
         this.pesoKg = pesoKg;
     }
 
+    public Mascota(String nombre, String especie, String raza, String sexo, String edad, double pesoKg) {
+        this(0, nombre, especie, raza, sexo, edad, pesoKg);
+    }
+
+    public long getId() { return id; }
     public String getNombre() { return nombre; }
     public String getEspecie() { return especie; }
     public String getRaza() { return raza; }
