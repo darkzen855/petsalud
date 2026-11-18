@@ -99,4 +99,13 @@
     <string name="btn_ir_crear_cuenta">Crear cuenta nueva</string>
     <string name="error_credenciales">Correo o contraseña incorrectos</string>
     <string name="msg_bienvenida">Bienvenido, %1$s</string>
+
+    <string name="error_peso_rango">El peso debe estar entre 0.01 y 100 kg</string>
+    <string name="error_nombre_repetido">Ya tienes una mascota con ese nombre</string>
+    <string name="titulo_editar">Editar mascota</string>
+    <string name="msg_mascota_actualizada">Mascota actualizada correctamente</string>
+    <string-array name="opciones_mascota">
+        <item>Editar</item>
+        <item>Eliminar</item>
+    </string-array>
 </resources>
