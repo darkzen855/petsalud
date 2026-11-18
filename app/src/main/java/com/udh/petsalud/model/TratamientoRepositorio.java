@@ -1,26 +1,58 @@
 package com.udh.petsalud.model;
 
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class TratamientoRepositorio {
 
-    private static final List<Tratamiento> lista = new ArrayList<>();
+    private final BaseDatos baseDatos;
 
-    static {
-        lista.add(new Tratamiento("Rocky", "Amoxicilina", "1 tableta", "Cada 8 horas", true, true));
-        lista.add(new Tratamiento("Luna", "Antiparasitario", "5 ml", "Cada 24 horas", false, false));
+    public TratamientoRepositorio(Context context) {
+        baseDatos = new BaseDatos(context);
     }
 
-    public static List<Tratamiento> obtenerTodos() {
-        return new ArrayList<>(lista);
+    public List<Tratamiento> listar() {
+        List<Tratamiento> lista = new ArrayList<>();
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(
+                "SELECT t.id, t.mascota_id, m.nombre, t.medicamento, t.dosis, t.frecuencia, "
+                        + "t.recordatorio, t.con_alimento "
+                        + "FROM tratamientos t INNER JOIN mascotas m ON m.id = t.mascota_id "
+                        + "ORDER BY t.id DESC", null);
+        while (c.moveToNext()) {
+            lista.add(new Tratamiento(c.getLong(0), c.getLong(1), c.getString(2), c.getString(3),
+                    c.getString(4), c.getString(5), c.getInt(6) == 1, c.getInt(7) == 1));
+        }
+        c.close();
+        return lista;
     }
 
-    public static void agregar(Tratamiento tratamiento) {
-        lista.add(tratamiento);
+    public int contarPorMascota(long mascotaId) {
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(
+                "SELECT COUNT(*) FROM tratamientos WHERE mascota_id = ?",
+                new String[]{String.valueOf(mascotaId)});
+        c.moveToFirst();
+        int cantidad = c.getInt(0);
+        c.close();
+        return cantidad;
     }
 
-    public static void eliminar(Tratamiento tratamiento) {
-        lista.remove(tratamiento);
+    public void agregar(Tratamiento t) {
+        ContentValues v = new ContentValues();
+        v.put("mascota_id", t.getMascotaId());
+        v.put("medicamento", t.getMedicamento());
+        v.put("dosis", t.getDosis());
+        v.put("frecuencia", t.getFrecuencia());
+        v.put("recordatorio", t.isRecordatorio() ? 1 : 0);
+        v.put("con_alimento", t.isConAlimento() ? 1 : 0);
+        baseDatos.getWritableDatabase().insert("tratamientos", null, v);
+    }
+
+    public void eliminar(long id) {
+        baseDatos.getWritableDatabase().delete("tratamientos", "id = ?",
+                new String[]{String.valueOf(id)});
     }
 }
