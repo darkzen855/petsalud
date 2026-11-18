@@ -108,4 +108,7 @@
         <item>Editar</item>
         <item>Eliminar</item>
     </string-array>
+
+    <string name="mascotas_vacio">Aún no tienes mascotas registradas</string>
+    <string name="error_mascota_con_tratamientos">No puedes eliminar a %1$s porque tiene %2$d tratamiento(s)</string>
 </resources>
