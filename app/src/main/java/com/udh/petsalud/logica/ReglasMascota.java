@@ -21,4 +21,8 @@ public class ReglasMascota {
         }
         return false;
     }
+
+    public static boolean puedeEliminar(int cantidadTratamientos) {
+        return cantidadTratamientos == 0;
+    }
 }
