@@ -35,8 +35,9 @@ public class TratamientoActivity extends BaseActivity {
         cbConAlimento = findViewById(R.id.cbConAlimento);
         Button btnGuardar = findViewById(R.id.btnGuardarTratamiento);
 
+        // Aquí está el cambio aplicado: new MascotaRepositorio(this).obtenerNombres()
         ArrayAdapter<String> adapterMascotas = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, MascotaRepositorio.obtenerNombres());
+                this, android.R.layout.simple_spinner_item, new MascotaRepositorio(this).obtenerNombres());
         adapterMascotas.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spMascota.setAdapter(adapterMascotas);
 

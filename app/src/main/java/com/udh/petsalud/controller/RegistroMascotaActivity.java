@@ -17,12 +17,15 @@ public class RegistroMascotaActivity extends BaseActivity {
     private EditText etNombre, etRaza, etPeso, etEdad;
     private Spinner spEspecie;
     private RadioGroup rgSexo;
+    private MascotaRepositorio repositorio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro_mascota);
         setTitle(R.string.titulo_registro);
+
+        repositorio = new MascotaRepositorio(this);
 
         etNombre = findViewById(R.id.etNombre);
         etRaza = findViewById(R.id.etRaza);
@@ -81,7 +84,8 @@ public class RegistroMascotaActivity extends BaseActivity {
                 etEdad.getText().toString().trim(),
                 peso);
 
-        MascotaRepositorio.agregar(nueva);
+        repositorio.agregar(nueva);
+
         Toast.makeText(this, R.string.msg_mascota_guardada, Toast.LENGTH_SHORT).show();
         finish();
     }

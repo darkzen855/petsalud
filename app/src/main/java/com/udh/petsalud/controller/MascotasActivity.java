@@ -23,6 +23,7 @@ public class MascotasActivity extends BaseActivity {
     public static final String EXTRA_PESO = "extra_peso";
 
     private RecyclerView rvMascotas;
+    private MascotaRepositorio repositorio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +31,7 @@ public class MascotasActivity extends BaseActivity {
         setContentView(R.layout.activity_mascotas);
         setTitle(R.string.titulo_mascotas);
 
+        repositorio = new MascotaRepositorio(this);
         rvMascotas = findViewById(R.id.rvMascotas);
         rvMascotas.setLayoutManager(new LinearLayoutManager(this));
     }
@@ -42,7 +44,7 @@ public class MascotasActivity extends BaseActivity {
 
     private void cargarMascotas() {
         rvMascotas.setAdapter(new MascotaAdapter(
-                MascotaRepositorio.obtenerMascotasEjemplo(),
+                repositorio.listar(),
                 this::abrirDetalle,
                 this::confirmarEliminar));
     }
@@ -63,7 +65,7 @@ public class MascotasActivity extends BaseActivity {
                 .setTitle(R.string.titulo_eliminar)
                 .setMessage(getString(R.string.msg_confirmar_eliminar, m.getNombre()))
                 .setPositiveButton(R.string.btn_eliminar, (dialog, which) -> {
-                    MascotaRepositorio.eliminar(m);
+                    repositorio.eliminar(m.getId());
                     Toast.makeText(this, R.string.msg_mascota_eliminada, Toast.LENGTH_SHORT).show();
                     cargarMascotas();
                 })

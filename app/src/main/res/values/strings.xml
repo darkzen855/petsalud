@@ -15,7 +15,8 @@
     <string name="btn_ir_tratamiento">Nuevo tratamiento</string>
 
     <string name="titulo_registro">Registrar mascota</string>
-    <string name="msg_mascota_guardada">Mascota validada correctamente</string>
+    <!-- Aquí está el cambio aplicado -->
+    <string name="msg_mascota_guardada">Mascota guardada correctamente.</string>
     <string name="label_nombre">Nombre</string>
     <string name="hint_nombre">Ejemplo: Rocky</string>
     <string name="label_especie">Especie</string>
@@ -77,7 +78,7 @@
     <string name="recordatorio_inactivo">Sin recordatorio</string>
     <string name="titulo_eliminar_tratamiento">Eliminar tratamiento</string>
     <string name="confirmar_eliminar_tratamiento">¿Seguro que quieres eliminar %1$s?</string>
-    <string name="msg_tratamiento_eliminado">Tratamiento eliminado</string>
+    <string name="msg_tratamiento_eliminado">Tratamiento eliminada</string>
     <string name="menu_tratamientos">Mis tratamientos</string>
     <string name="btn_ir_tratamientos">Mis tratamientos</string>
 
