@@ -46,7 +46,7 @@ public class MascotasActivity extends BaseActivity {
         rvMascotas.setAdapter(new MascotaAdapter(
                 repositorio.listar(),
                 this::abrirDetalle,
-                this::confirmarEliminar));
+                this::mostrarOpciones));
     }
 
     private void abrirDetalle(Mascota m) {
@@ -58,6 +58,22 @@ public class MascotasActivity extends BaseActivity {
         intent.putExtra(EXTRA_EDAD, m.getEdad());
         intent.putExtra(EXTRA_PESO, m.getPesoKg());
         startActivity(intent);
+    }
+
+
+    private void mostrarOpciones(Mascota m) {
+        new AlertDialog.Builder(this)
+                .setTitle(m.getNombre())
+                .setItems(R.array.opciones_mascota, (dialog, which) -> {
+                    if (which == 0) {
+                        Intent intent = new Intent(this, RegistroMascotaActivity.class);
+                        intent.putExtra(RegistroMascotaActivity.EXTRA_ID, m.getId());
+                        startActivity(intent);
+                    } else {
+                        confirmarEliminar(m);
+                    }
+                })
+                .show();
     }
 
     private void confirmarEliminar(Mascota m) {
