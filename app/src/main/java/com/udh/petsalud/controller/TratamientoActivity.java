@@ -14,6 +14,7 @@ import com.udh.petsalud.model.Mascota;
 import com.udh.petsalud.model.MascotaRepositorio;
 import com.udh.petsalud.model.Tratamiento;
 import com.udh.petsalud.model.TratamientoRepositorio;
+import com.udh.petsalud.logica.ReglasTratamiento;
 
 import java.util.List;
 
@@ -76,6 +77,13 @@ public class TratamientoActivity extends BaseActivity {
         if (hayError) return;
 
         Mascota mascota = mascotas.get(spMascota.getSelectedItemPosition());
+
+        String medicamento = etMedicamento.getText().toString().trim();
+        if (ReglasTratamiento.medicamentoRepetido(medicamento,
+                repositorio.listarMedicamentos(mascota.getId()))) {
+            etMedicamento.setError(getString(R.string.error_medicamento_repetido, mascota.getNombre()));
+            return;
+        }
 
         Tratamiento tratamiento = new Tratamiento(
                 0,

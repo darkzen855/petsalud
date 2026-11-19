@@ -111,4 +111,6 @@
 
     <string name="mascotas_vacio">Aún no tienes mascotas registradas</string>
     <string name="error_mascota_con_tratamientos">No puedes eliminar a %1$s porque tiene %2$d tratamiento(s)</string>
+
+    <string name="error_medicamento_repetido">%1$s ya tiene este medicamento registrado</string>
 </resources>

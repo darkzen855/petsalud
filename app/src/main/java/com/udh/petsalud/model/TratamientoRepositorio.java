@@ -40,6 +40,18 @@ public class TratamientoRepositorio {
         return cantidad;
     }
 
+    public List<String> listarMedicamentos(long mascotaId) {
+        List<String> lista = new ArrayList<>();
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(
+                "SELECT medicamento FROM tratamientos WHERE mascota_id = ?",
+                new String[]{String.valueOf(mascotaId)});
+        while (c.moveToNext()) {
+            lista.add(c.getString(0));
+        }
+        c.close();
+        return lista;
+    }
+
     public void agregar(Tratamiento t) {
         ContentValues v = new ContentValues();
         v.put("mascota_id", t.getMascotaId());
