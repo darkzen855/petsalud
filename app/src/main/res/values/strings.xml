@@ -115,4 +115,33 @@
     <string name="error_medicamento_repetido">%1$s ya tiene este medicamento registrado</string>
 
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
+    <string name="titulo_registro_salud">Nuevo registro de salud</string>
+    <string name="titulo_registros_salud">Registros de salud</string>
+    <string name="label_tipo">Tipo de registro</string>
+    <string-array name="tipos_salud">
+        <item>Vacuna</item>
+        <item>Control de salud</item>
+        <item>Visita veterinaria</item>
+        <item>Alimentación</item>
+    </string-array>
+    <string name="label_fecha">Fecha</string>
+    <string name="hint_fecha">dd/mm/aaaa</string>
+    <string name="label_detalle">Detalle</string>
+    <string name="hint_detalle">Ejemplo: Vacuna antirrábica, peso 12 kg, 38.5 °C</string>
+    <string name="label_proxima">Próxima fecha (opcional)</string>
+    <string name="error_fecha">Escribe la fecha así: dd/mm/aaaa</string>
+    <string name="error_proxima">La próxima fecha debe ser posterior a la fecha</string>
+    <string name="msg_registro_guardado">Registro guardado correctamente</string>
+    <string name="registros_vacio">No hay registros de salud</string>
+    <string name="fila_registro_mascota">%1$s - %2$s</string>
+    <string name="fila_registro_proxima">Próxima: %1$s</string>
+    <string name="titulo_eliminar_registro">Eliminar registro</string>
+    <string name="confirmar_eliminar_registro">¿Seguro que quieres eliminar este registro de %1$s?</string>
+    <string name="msg_registro_eliminado">Registro eliminado</string>
+    <string name="menu_registro_salud">Nuevo registro de salud</string>
+    <string name="menu_registros_salud">Registros de salud</string>
+
+    <string name="btn_ir_registro_salud">Nuevo registro de salud</string>
+    <string name="btn_ir_registros_salud">Registros de salud</string>
 </resources>
