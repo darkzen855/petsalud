@@ -47,7 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         }
         if (hayError) return;
 
-        Usuario usuario = UsuarioRepositorio.iniciarSesion(correo, clave);
+        Usuario usuario = new UsuarioRepositorio(this).iniciarSesion(correo, clave);
         if (usuario == null) {
             Toast.makeText(this, R.string.error_credenciales, Toast.LENGTH_SHORT).show();
             return;
