@@ -15,7 +15,8 @@
     <string name="btn_ir_tratamiento">Nuevo tratamiento</string>
 
     <string name="titulo_registro">Registrar mascota</string>
-    <string name="msg_mascota_guardada">Mascota validada correctamente</string>
+    <!-- Aquí está el cambio aplicado -->
+    <string name="msg_mascota_guardada">Mascota guardada correctamente.</string>
     <string name="label_nombre">Nombre</string>
     <string name="hint_nombre">Ejemplo: Rocky</string>
     <string name="label_especie">Especie</string>
@@ -77,7 +78,7 @@
     <string name="recordatorio_inactivo">Sin recordatorio</string>
     <string name="titulo_eliminar_tratamiento">Eliminar tratamiento</string>
     <string name="confirmar_eliminar_tratamiento">¿Seguro que quieres eliminar %1$s?</string>
-    <string name="msg_tratamiento_eliminado">Tratamiento eliminado</string>
+    <string name="msg_tratamiento_eliminado">Tratamiento eliminada</string>
     <string name="menu_tratamientos">Mis tratamientos</string>
     <string name="btn_ir_tratamientos">Mis tratamientos</string>
 
@@ -98,4 +99,18 @@
     <string name="btn_ir_crear_cuenta">Crear cuenta nueva</string>
     <string name="error_credenciales">Correo o contraseña incorrectos</string>
     <string name="msg_bienvenida">Bienvenido, %1$s</string>
+
+    <string name="error_peso_rango">El peso debe estar entre 0.01 y 100 kg</string>
+    <string name="error_nombre_repetido">Ya tienes una mascota con ese nombre</string>
+    <string name="titulo_editar">Editar mascota</string>
+    <string name="msg_mascota_actualizada">Mascota actualizada correctamente</string>
+    <string-array name="opciones_mascota">
+        <item>Editar</item>
+        <item>Eliminar</item>
+    </string-array>
+
+    <string name="mascotas_vacio">Aún no tienes mascotas registradas</string>
+    <string name="error_mascota_con_tratamientos">No puedes eliminar a %1$s porque tiene %2$d tratamiento(s)</string>
+
+    <string name="error_medicamento_repetido">%1$s ya tiene este medicamento registrado</string>
 </resources>

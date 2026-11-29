@@ -20,6 +20,7 @@ public class TratamientosActivity extends BaseActivity {
 
     private RecyclerView rvTratamientos;
     private TextView tvVacio;
+    private TratamientoRepositorio repositorio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +28,7 @@ public class TratamientosActivity extends BaseActivity {
         setContentView(R.layout.activity_tratamientos);
         setTitle(R.string.titulo_tratamientos);
 
+        repositorio = new TratamientoRepositorio(this);
         rvTratamientos = findViewById(R.id.rvTratamientos);
         tvVacio = findViewById(R.id.tvTratamientosVacio);
         rvTratamientos.setLayoutManager(new LinearLayoutManager(this));
@@ -39,7 +41,7 @@ public class TratamientosActivity extends BaseActivity {
     }
 
     private void cargarTratamientos() {
-        List<Tratamiento> lista = TratamientoRepositorio.obtenerTodos();
+        List<Tratamiento> lista = repositorio.listar();
         rvTratamientos.setAdapter(new TratamientoAdapter(lista, this::confirmarEliminar));
         tvVacio.setVisibility(lista.isEmpty() ? View.VISIBLE : View.GONE);
     }
@@ -49,7 +51,7 @@ public class TratamientosActivity extends BaseActivity {
                 .setTitle(R.string.titulo_eliminar_tratamiento)
                 .setMessage(getString(R.string.confirmar_eliminar_tratamiento, t.getMedicamento()))
                 .setPositiveButton(R.string.btn_eliminar, (dialog, which) -> {
-                    TratamientoRepositorio.eliminar(t);
+                    repositorio.eliminar(t.getId());
                     Toast.makeText(this, R.string.msg_tratamiento_eliminado, Toast.LENGTH_SHORT).show();
                     cargarTratamientos();
                 })

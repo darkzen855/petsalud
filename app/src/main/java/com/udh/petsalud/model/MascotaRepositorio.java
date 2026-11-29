@@ -1,38 +1,78 @@
 package com.udh.petsalud.model;
 
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class MascotaRepositorio {
 
-    private static final List<Mascota> lista = new ArrayList<>();
+    private static final String COLUMNAS = "SELECT id, nombre, especie, raza, sexo, edad, peso FROM mascotas";
 
-    static {
-        lista.add(new Mascota("Rocky", "Perro", "Labrador", "Macho", "3 años", 28.5));
-        lista.add(new Mascota("Luna", "Gato", "Siamés", "Hembra", "2 años", 4.2));
-        lista.add(new Mascota("Max", "Perro", "Bulldog", "Macho", "5 años", 24.0));
-        lista.add(new Mascota("Nube", "Conejo", "Cabeza de león", "Hembra", "1 año", 1.8));
-        lista.add(new Mascota("Kiwi", "Ave", "Periquito", "Macho", "8 meses", 0.04));
-        lista.add(new Mascota("Mía", "Gato", "Mestizo", "Hembra", "4 años", 3.9));
+    private final BaseDatos baseDatos;
+
+    public MascotaRepositorio(Context context) {
+        baseDatos = new BaseDatos(context);
     }
 
-    public static List<Mascota> obtenerMascotasEjemplo() {
+    public List<Mascota> listar() {
+        List<Mascota> lista = new ArrayList<>();
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(COLUMNAS + " ORDER BY nombre", null);
+        while (c.moveToNext()) {
+            lista.add(leer(c));
+        }
+        c.close();
         return lista;
     }
 
-    public static void agregar(Mascota mascota) {
-        lista.add(mascota);
+    public Mascota buscarPorId(long id) {
+        Mascota mascota = null;
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(COLUMNAS + " WHERE id = ?",
+                new String[]{String.valueOf(id)});
+        if (c.moveToFirst()) {
+            mascota = leer(c);
+        }
+        c.close();
+        return mascota;
     }
 
-    public static void eliminar(Mascota mascota) {
-        lista.remove(mascota);
-    }
-
-    public static List<String> obtenerNombres() {
+    public List<String> obtenerNombres() {
         List<String> nombres = new ArrayList<>();
-        for (Mascota m : lista) {
+        for (Mascota m : listar()) {
             nombres.add(m.getNombre());
         }
         return nombres;
+    }
+
+    public void agregar(Mascota mascota) {
+        baseDatos.getWritableDatabase().insert("mascotas", null, valores(mascota));
+    }
+
+    public void actualizar(Mascota mascota) {
+        baseDatos.getWritableDatabase().update("mascotas", valores(mascota), "id = ?",
+                new String[]{String.valueOf(mascota.getId())});
+    }
+
+    public void eliminar(long id) {
+        baseDatos.getWritableDatabase().delete("mascotas", "id = ?",
+                new String[]{String.valueOf(id)});
+    }
+
+    private Mascota leer(Cursor c) {
+        return new Mascota(c.getLong(0), c.getString(1), c.getString(2), c.getString(3),
+                c.getString(4), c.getString(5), c.getDouble(6));
+    }
+
+    private ContentValues valores(Mascota m) {
+        ContentValues v = new ContentValues();
+        v.put("nombre", m.getNombre());
+        v.put("especie", m.getEspecie());
+        v.put("raza", m.getRaza());
+        v.put("sexo", m.getSexo());
+        v.put("edad", m.getEdad());
+        v.put("peso", m.getPesoKg());
+        return v;
     }
 }

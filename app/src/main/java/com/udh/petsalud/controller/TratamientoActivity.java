@@ -10,9 +10,13 @@ import android.widget.Switch;
 import android.widget.Toast;
 
 import com.udh.petsalud.R;
+import com.udh.petsalud.model.Mascota;
 import com.udh.petsalud.model.MascotaRepositorio;
 import com.udh.petsalud.model.Tratamiento;
 import com.udh.petsalud.model.TratamientoRepositorio;
+import com.udh.petsalud.logica.ReglasTratamiento;
+
+import java.util.List;
 
 public class TratamientoActivity extends BaseActivity {
 
@@ -20,6 +24,8 @@ public class TratamientoActivity extends BaseActivity {
     private Spinner spMascota, spFrecuencia;
     private Switch swRecordatorio;
     private CheckBox cbConAlimento;
+    private List<Mascota> mascotas;
+    private TratamientoRepositorio repositorio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,8 +41,12 @@ public class TratamientoActivity extends BaseActivity {
         cbConAlimento = findViewById(R.id.cbConAlimento);
         Button btnGuardar = findViewById(R.id.btnGuardarTratamiento);
 
+        repositorio = new TratamientoRepositorio(this);
+        MascotaRepositorio mascotaRepositorio = new MascotaRepositorio(this);
+        mascotas = mascotaRepositorio.listar();
+
         ArrayAdapter<String> adapterMascotas = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, MascotaRepositorio.obtenerNombres());
+                this, android.R.layout.simple_spinner_item, mascotaRepositorio.obtenerNombres());
         adapterMascotas.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spMascota.setAdapter(adapterMascotas);
 
@@ -60,21 +70,32 @@ public class TratamientoActivity extends BaseActivity {
         boolean hayError = false;
         if (estaVacio(etMedicamento)) hayError = true;
         if (estaVacio(etDosis)) hayError = true;
-        if (spMascota.getSelectedItem() == null) {
+        if (mascotas.isEmpty()) {
             Toast.makeText(this, R.string.error_sin_mascotas, Toast.LENGTH_SHORT).show();
             hayError = true;
         }
         if (hayError) return;
 
+        Mascota mascota = mascotas.get(spMascota.getSelectedItemPosition());
+
+        String medicamento = etMedicamento.getText().toString().trim();
+        if (ReglasTratamiento.medicamentoRepetido(medicamento,
+                repositorio.listarMedicamentos(mascota.getId()))) {
+            etMedicamento.setError(getString(R.string.error_medicamento_repetido, mascota.getNombre()));
+            return;
+        }
+
         Tratamiento tratamiento = new Tratamiento(
-                spMascota.getSelectedItem().toString(),
+                0,
+                mascota.getId(),
+                mascota.getNombre(),
                 etMedicamento.getText().toString().trim(),
                 etDosis.getText().toString().trim(),
                 spFrecuencia.getSelectedItem().toString(),
                 swRecordatorio.isChecked(),
                 cbConAlimento.isChecked());
 
-        TratamientoRepositorio.agregar(tratamiento);
+        repositorio.agregar(tratamiento);
         Toast.makeText(this, R.string.msg_tratamiento_guardado, Toast.LENGTH_LONG).show();
         finish();
     }
