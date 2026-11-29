@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class BaseDatos extends SQLiteOpenHelper {
 
     public BaseDatos(Context context) {
-        super(context, "petsalud.db", null, 2);
+        super(context, "petsalud.db", null, 3);
     }
 
     @Override
@@ -30,12 +30,22 @@ public class BaseDatos extends SQLiteOpenHelper {
                 + "recordatorio INTEGER NOT NULL, "
                 + "con_alimento INTEGER NOT NULL, "
                 + "FOREIGN KEY (mascota_id) REFERENCES mascotas(id))");
+
+        db.execSQL("CREATE TABLE usuarios ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nombre TEXT NOT NULL, "
+                + "correo TEXT NOT NULL UNIQUE, "
+                + "clave TEXT NOT NULL)");
+
+        db.execSQL("INSERT INTO usuarios (nombre, correo, clave) "
+                + "VALUES ('Victor', 'demo@petsalud.com', '123456')");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS tratamientos");
         db.execSQL("DROP TABLE IF EXISTS mascotas");
+        db.execSQL("DROP TABLE IF EXISTS usuarios");
         onCreate(db);
     }
 }
