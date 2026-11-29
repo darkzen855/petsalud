@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.petsalud.R;
+import com.udh.petsalud.logica.ReglasUsuario;
 import com.udh.petsalud.model.Usuario;
 import com.udh.petsalud.model.UsuarioRepositorio;
 
@@ -49,7 +50,7 @@ public class RegistroUsuarioActivity extends AppCompatActivity {
             etCorreo.setError(getString(R.string.error_correo_existe));
             hayError = true;
         }
-        if (clave.length() < 6) {
+        if (!ReglasUsuario.claveValida(clave)) {
             etClave.setError(getString(R.string.error_clave_corta));
             hayError = true;
         }
