@@ -13,6 +13,12 @@
         android:id="@+id/action_tratamiento"
         android:title="@string/menu_tratamiento" />
     <item
+        android:id="@+id/action_registro_salud"
+        android:title="@string/menu_registro_salud" />
+    <item
+        android:id="@+id/action_registros_salud"
+        android:title="@string/menu_registros_salud" />
+    <item
         android:id="@+id/action_cerrar_sesion"
         android:title="@string/menu_cerrar_sesion" />
 </menu>

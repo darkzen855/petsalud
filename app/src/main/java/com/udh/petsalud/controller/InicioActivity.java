@@ -17,10 +17,14 @@ public class InicioActivity extends BaseActivity {
         Button btnIrRegistro = findViewById(R.id.btnIrRegistro);
         Button btnIrTratamiento = findViewById(R.id.btnIrTratamiento);
         Button btnIrTratamientos = findViewById(R.id.btnIrTratamientos);
+        Button btnIrRegistroSalud = findViewById(R.id.btnIrRegistroSalud);
+        Button btnIrRegistrosSalud = findViewById(R.id.btnIrRegistrosSalud);
 
         btnIrMascotas.setOnClickListener(v -> startActivity(new Intent(this, MascotasActivity.class)));
         btnIrRegistro.setOnClickListener(v -> startActivity(new Intent(this, RegistroMascotaActivity.class)));
         btnIrTratamiento.setOnClickListener(v -> startActivity(new Intent(this, TratamientoActivity.class)));
         btnIrTratamientos.setOnClickListener(v -> startActivity(new Intent(this, TratamientosActivity.class)));
+        btnIrRegistroSalud.setOnClickListener(v -> startActivity(new Intent(this, RegistroSaludActivity.class)));
+        btnIrRegistrosSalud.setOnClickListener(v -> startActivity(new Intent(this, RegistrosSaludActivity.class)));
     }
 }

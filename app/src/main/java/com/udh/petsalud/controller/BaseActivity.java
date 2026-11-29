@@ -32,6 +32,12 @@ public abstract class BaseActivity extends AppCompatActivity {
         } else if (id == R.id.action_tratamiento) {
             startActivity(new Intent(this, TratamientoActivity.class));
             return true;
+        } else if (id == R.id.action_registro_salud) {
+            startActivity(new Intent(this, RegistroSaludActivity.class));
+            return true;
+        } else if (id == R.id.action_registros_salud) {
+            startActivity(new Intent(this, RegistrosSaludActivity.class));
+            return true;
         } else if (id == R.id.action_cerrar_sesion) {
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

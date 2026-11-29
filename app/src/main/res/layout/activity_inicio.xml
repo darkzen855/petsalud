@@ -41,8 +41,19 @@
         android:id="@+id/btnIrTratamiento"
         style="@style/BotonBlanco"
         android:text="@string/btn_ir_tratamiento" />
+
     <Button
         android:id="@+id/btnIrTratamientos"
         style="@style/BotonBlanco"
         android:text="@string/btn_ir_tratamientos" />
+
+    <Button
+        android:id="@+id/btnIrRegistroSalud"
+        style="@style/BotonBlanco"
+        android:text="@string/btn_ir_registro_salud" />
+
+    <Button
+        android:id="@+id/btnIrRegistrosSalud"
+        style="@style/BotonBlanco"
+        android:text="@string/btn_ir_registros_salud" />
 </LinearLayout>
