@@ -1,34 +1,43 @@
 package com.udh.petsalud.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
 
 public class UsuarioRepositorio {
-    private static final List<Usuario> lista = new ArrayList<>();
 
-    static {
-        lista.add(new Usuario("Victor", "demo@petsalud.com", "123456"));
+    private final BaseDatos baseDatos;
+
+    public UsuarioRepositorio(Context context) {
+        baseDatos = new BaseDatos(context);
     }
 
-    public static boolean existeCorreo(String correo) {
-        for (Usuario u : lista) {
-            if (u.getCorreo().equalsIgnoreCase(correo)) {
-                return true;
-            }
+    public boolean existeCorreo(String correo) {
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(
+                "SELECT id FROM usuarios WHERE correo = ? COLLATE NOCASE",
+                new String[]{correo});
+        boolean existe = c.moveToFirst();
+        c.close();
+        return existe;
+    }
+
+    public void agregar(Usuario usuario) {
+        ContentValues v = new ContentValues();
+        v.put("nombre", usuario.getNombre());
+        v.put("correo", usuario.getCorreo());
+        v.put("clave", usuario.getClave());
+        baseDatos.getWritableDatabase().insert("usuarios", null, v);
+    }
+
+    public Usuario iniciarSesion(String correo, String clave) {
+        Usuario usuario = null;
+        Cursor c = baseDatos.getReadableDatabase().rawQuery(
+                "SELECT nombre, correo, clave FROM usuarios WHERE correo = ? COLLATE NOCASE AND clave = ?",
+                new String[]{correo, clave});
+        if (c.moveToFirst()) {
+            usuario = new Usuario(c.getString(0), c.getString(1), c.getString(2));
         }
-        return false;
-    }
-
-    public static void agregar(Usuario usuario) {
-        lista.add(usuario);
-    }
-
-    public static Usuario iniciarSesion(String correo, String clave) {
-        for (Usuario u : lista) {
-            if (u.getCorreo().equalsIgnoreCase(correo) && u.getClave().equals(clave)) {
-                return u;
-            }
-        }
-        return null;
+        c.close();
+        return usuario;
     }
 }
