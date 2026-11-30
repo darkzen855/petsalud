@@ -21,6 +21,7 @@ import java.util.List;
 
 public class MascotasActivity extends BaseActivity {
 
+    public static final String EXTRA_ID = "extra_id";
     public static final String EXTRA_NOMBRE = "extra_nombre";
     public static final String EXTRA_ESPECIE = "extra_especie";
     public static final String EXTRA_RAZA = "extra_raza";
@@ -60,6 +61,7 @@ public class MascotasActivity extends BaseActivity {
 
     private void abrirDetalle(Mascota m) {
         Intent intent = new Intent(this, DetalleMascotaActivity.class);
+        intent.putExtra(EXTRA_ID, m.getId());
         intent.putExtra(EXTRA_NOMBRE, m.getNombre());
         intent.putExtra(EXTRA_ESPECIE, m.getEspecie());
         intent.putExtra(EXTRA_RAZA, m.getRaza());

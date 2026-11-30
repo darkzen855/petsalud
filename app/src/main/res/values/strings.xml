@@ -144,4 +144,9 @@
 
     <string name="btn_ir_registro_salud">Nuevo registro de salud</string>
     <string name="btn_ir_registros_salud">Registros de salud</string>
+
+    <string name="label_historial">Historial</string>
+    <string name="btn_compartir">Compartir historial</string>
+    <string name="titulo_compartir">Compartir historial con</string>
+    <string name="label_agenda">Próximos eventos</string>
 </resources>
