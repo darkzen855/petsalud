@@ -28,10 +28,6 @@ public class RegistroSaludRepositorio {
                 new String[]{String.valueOf(mascotaId)});
     }
 
-    public List<RegistroSalud> listarProximos() {
-        return consultar(CONSULTA + "WHERE r.proxima_fecha <> '' ORDER BY r.id DESC", null);
-    }
-
     public void agregar(RegistroSalud r) {
         ContentValues v = new ContentValues();
         v.put("mascota_id", r.getMascotaId());

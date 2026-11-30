@@ -40,15 +40,37 @@ public class HistorialTest {
 
     @Test
     public void agendaSinEventos() {
-        assertEquals("No hay eventos próximos", Historial.generarAgenda(new ArrayList<>()));
+        assertEquals("No hay eventos próximos",
+                Historial.generarAgenda(new ArrayList<>(), "30/11/2026"));
     }
 
     @Test
     public void agendaMuestraProximaFecha() {
-        List<RegistroSalud> proximos = new ArrayList<>();
-        proximos.add(new RegistroSalud(1, 1, "Rocky", "Vacuna", "10/11/2026",
+        List<RegistroSalud> registros = new ArrayList<>();
+        registros.add(new RegistroSalud(1, 1, "Rocky", "Vacuna", "10/11/2026",
                 "Antirrábica", "10/11/2027"));
 
-        assertEquals("10/11/2027 - Vacuna de Rocky", Historial.generarAgenda(proximos));
+        assertEquals("10/11/2027 - Vacuna de Rocky",
+                Historial.generarAgenda(registros, "30/11/2026"));
+    }
+
+    @Test
+    public void agendaMuestraEventoFuturoSinProximaFecha() {
+        List<RegistroSalud> registros = new ArrayList<>();
+        registros.add(new RegistroSalud(1, 1, "Rocky", "Visita veterinaria", "01/12/2026",
+                "Control", ""));
+
+        assertEquals("01/12/2026 - Visita veterinaria de Rocky",
+                Historial.generarAgenda(registros, "30/11/2026"));
+    }
+
+    @Test
+    public void agendaNoMuestraEventosPasados() {
+        List<RegistroSalud> registros = new ArrayList<>();
+        registros.add(new RegistroSalud(1, 1, "Rocky", "Vacuna", "10/11/2026",
+                "Antirrábica", ""));
+
+        assertEquals("No hay eventos próximos",
+                Historial.generarAgenda(registros, "30/11/2026"));
     }
 }

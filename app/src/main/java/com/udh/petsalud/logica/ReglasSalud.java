@@ -18,6 +18,13 @@ public class ReglasSalud {
         return comoNumero(proxima) > comoNumero(fecha);
     }
 
+    public static boolean esPendiente(String fecha, String hoy) {
+        if (!fechaValida(fecha) || !fechaValida(hoy)) {
+            return false;
+        }
+        return comoNumero(fecha) >= comoNumero(hoy);
+    }
+
     private static int comoNumero(String fecha) {
         String anio = fecha.substring(6, 10);
         String mes = fecha.substring(3, 5);

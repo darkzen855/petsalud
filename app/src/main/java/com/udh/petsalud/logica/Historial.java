@@ -34,15 +34,21 @@ public class Historial {
         return texto.toString();
     }
 
-    public static String generarAgenda(List<RegistroSalud> proximos) {
-        if (proximos.isEmpty()) {
-            return "No hay eventos próximos";
-        }
+    public static String generarAgenda(List<RegistroSalud> registros, String hoy) {
         StringBuilder texto = new StringBuilder();
-        for (RegistroSalud r : proximos) {
-            texto.append(r.getProximaFecha()).append(" - ")
-                    .append(r.getTipo()).append(" de ")
-                    .append(r.getMascota()).append("\n");
+        for (RegistroSalud r : registros) {
+            if (ReglasSalud.esPendiente(r.getProximaFecha(), hoy)) {
+                texto.append(r.getProximaFecha()).append(" - ")
+                        .append(r.getTipo()).append(" de ")
+                        .append(r.getMascota()).append("\n");
+            } else if (ReglasSalud.esPendiente(r.getFecha(), hoy)) {
+                texto.append(r.getFecha()).append(" - ")
+                        .append(r.getTipo()).append(" de ")
+                        .append(r.getMascota()).append("\n");
+            }
+        }
+        if (texto.length() == 0) {
+            return "No hay eventos próximos";
         }
         return texto.toString().trim();
     }
