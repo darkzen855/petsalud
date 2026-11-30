@@ -33,4 +33,15 @@ public class ReglasSaludTest {
     public void proximaFechaAnteriorNoEsValida() {
         assertFalse(ReglasSalud.proximaPosterior("10/11/2026", "01/11/2026"));
     }
+
+    @Test
+    public void fechaDeHoyOFuturaEstaPendiente() {
+        assertTrue(ReglasSalud.esPendiente("30/11/2026", "30/11/2026"));
+        assertTrue(ReglasSalud.esPendiente("05/12/2026", "30/11/2026"));
+    }
+
+    @Test
+    public void fechaPasadaNoEstaPendiente() {
+        assertFalse(ReglasSalud.esPendiente("01/11/2026", "30/11/2026"));
+    }
 }
