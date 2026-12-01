@@ -1,20 +1,29 @@
 package com.udh.petsalud.model;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "tratamientos")
 public class Tratamiento {
+    @PrimaryKey(autoGenerate = true)
     private final long id;
+    @ColumnInfo(name = "mascota_id")
     private final long mascotaId;
-    private final String mascota;
+    @Ignore
+    private String mascota;
     private final String medicamento;
     private final String dosis;
     private final String frecuencia;
     private final boolean recordatorio;
+    @ColumnInfo(name = "con_alimento")
     private final boolean conAlimento;
 
-    public Tratamiento(long id, long mascotaId, String mascota, String medicamento, String dosis,
+    public Tratamiento(long id, long mascotaId, String medicamento, String dosis,
                        String frecuencia, boolean recordatorio, boolean conAlimento) {
         this.id = id;
         this.mascotaId = mascotaId;
-        this.mascota = mascota;
         this.medicamento = medicamento;
         this.dosis = dosis;
         this.frecuencia = frecuencia;
@@ -22,14 +31,17 @@ public class Tratamiento {
         this.conAlimento = conAlimento;
     }
 
-    public Tratamiento(String mascota, String medicamento, String dosis,
+    @Ignore
+    public Tratamiento(long id, long mascotaId, String mascota, String medicamento, String dosis,
                        String frecuencia, boolean recordatorio, boolean conAlimento) {
-        this(0, 0, mascota, medicamento, dosis, frecuencia, recordatorio, conAlimento);
+        this(id, mascotaId, medicamento, dosis, frecuencia, recordatorio, conAlimento);
+        this.mascota = mascota;
     }
 
     public long getId() { return id; }
     public long getMascotaId() { return mascotaId; }
     public String getMascota() { return mascota; }
+    public void setMascota(String mascota) { this.mascota = mascota; }
     public String getMedicamento() { return medicamento; }
     public String getDosis() { return dosis; }
     public String getFrecuencia() { return frecuencia; }

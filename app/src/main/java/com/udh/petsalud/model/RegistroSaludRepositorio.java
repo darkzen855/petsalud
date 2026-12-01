@@ -1,56 +1,37 @@
 package com.udh.petsalud.model;
 
-import android.content.ContentValues;
 import android.content.Context;
-import android.database.Cursor;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class RegistroSaludRepositorio {
 
-    private static final String CONSULTA = "SELECT r.id, r.mascota_id, m.nombre, r.tipo, r.fecha, "
-            + "r.detalle, r.proxima_fecha "
-            + "FROM registros_salud r INNER JOIN mascotas m ON m.id = r.mascota_id ";
-
-    private final BaseDatos baseDatos;
+    private final PetSaludDao dao;
 
     public RegistroSaludRepositorio(Context context) {
-        baseDatos = new BaseDatos(context);
+        dao = BaseDatos.obtener(context).dao();
     }
 
     public List<RegistroSalud> listar() {
-        return consultar(CONSULTA + "ORDER BY r.id DESC", null);
+        return conNombre(dao.listarRegistros());
     }
 
     public List<RegistroSalud> listarPorMascota(long mascotaId) {
-        return consultar(CONSULTA + "WHERE r.mascota_id = ? ORDER BY r.id DESC",
-                new String[]{String.valueOf(mascotaId)});
+        return conNombre(dao.listarRegistrosPorMascota(mascotaId));
     }
 
-    public void agregar(RegistroSalud r) {
-        ContentValues v = new ContentValues();
-        v.put("mascota_id", r.getMascotaId());
-        v.put("tipo", r.getTipo());
-        v.put("fecha", r.getFecha());
-        v.put("detalle", r.getDetalle());
-        v.put("proxima_fecha", r.getProximaFecha());
-        baseDatos.getWritableDatabase().insert("registros_salud", null, v);
+    public void agregar(RegistroSalud registro) {
+        dao.agregarRegistro(registro);
     }
 
     public void eliminar(long id) {
-        baseDatos.getWritableDatabase().delete("registros_salud", "id = ?",
-                new String[]{String.valueOf(id)});
+        dao.eliminarRegistro(id);
     }
 
-    private List<RegistroSalud> consultar(String sql, String[] argumentos) {
-        List<RegistroSalud> lista = new ArrayList<>();
-        Cursor c = baseDatos.getReadableDatabase().rawQuery(sql, argumentos);
-        while (c.moveToNext()) {
-            lista.add(new RegistroSalud(c.getLong(0), c.getLong(1), c.getString(2),
-                    c.getString(3), c.getString(4), c.getString(5), c.getString(6)));
+    private List<RegistroSalud> conNombre(List<RegistroSalud> lista) {
+        for (RegistroSalud r : lista) {
+            r.setMascota(dao.buscarMascota(r.getMascotaId()).getNombre());
         }
-        c.close();
         return lista;
     }
 }
