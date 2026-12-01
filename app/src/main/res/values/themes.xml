@@ -29,4 +29,22 @@
         <item name="android:backgroundTint">@color/blanco</item>
         <item name="android:textColor">@color/teal_oscuro</item>
     </style>
+
+    <style name="Seccion">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="BotonMitad">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:backgroundTint">@color/blanco</item>
+        <item name="android:textColor">@color/teal_oscuro</item>
+    </style>
 </resources>

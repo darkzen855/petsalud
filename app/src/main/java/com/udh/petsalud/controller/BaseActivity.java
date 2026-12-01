@@ -20,23 +20,13 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_mascotas) {
-            startActivity(new Intent(this, MascotasActivity.class));
+        if (id == R.id.action_inicio) {
+            Intent intent = new Intent(this, InicioActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
             return true;
-        } else if (id == R.id.action_nueva_mascota) {
-            startActivity(new Intent(this, RegistroMascotaActivity.class));
-            return true;
-        } else if (id == R.id.action_tratamientos) {
-            startActivity(new Intent(this, TratamientosActivity.class));
-            return true;
-        } else if (id == R.id.action_tratamiento) {
-            startActivity(new Intent(this, TratamientoActivity.class));
-            return true;
-        } else if (id == R.id.action_registro_salud) {
-            startActivity(new Intent(this, RegistroSaludActivity.class));
-            return true;
-        } else if (id == R.id.action_registros_salud) {
-            startActivity(new Intent(this, RegistrosSaludActivity.class));
+        } else if (id == R.id.action_consejos) {
+            startActivity(new Intent(this, ConsejosActivity.class));
             return true;
         } else if (id == R.id.action_cerrar_sesion) {
             Intent intent = new Intent(this, LoginActivity.class);

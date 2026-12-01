@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="32dp">
+        android:padding="24dp">
 
         <TextView
             android:id="@+id/tvInicioTitulo"
@@ -24,7 +24,7 @@
             android:id="@+id/tvInicioSubtitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="16dp"
             android:gravity="center"
             android:text="@string/inicio_subtitulo"
             android:textColor="@color/blanco"
@@ -33,7 +33,6 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
             android:background="@color/blanco"
             android:orientation="vertical"
             android:padding="16dp">
@@ -51,34 +50,88 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btnIrMascotas"
-            style="@style/BotonBlanco"
-            android:text="@string/btn_ir_mascotas" />
+        <TextView
+            style="@style/Seccion"
+            android:text="@string/seccion_mascotas" />
 
-        <Button
-            android:id="@+id/btnIrRegistro"
-            style="@style/BotonBlanco"
-            android:text="@string/btn_ir_registro" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnIrTratamiento"
-            style="@style/BotonBlanco"
-            android:text="@string/btn_ir_tratamiento" />
+            <Button
+                android:id="@+id/btnIrMascotas"
+                style="@style/BotonMitad"
+                android:layout_marginEnd="8dp"
+                android:text="@string/btn_ir_mascotas" />
 
-        <Button
-            android:id="@+id/btnIrTratamientos"
-            style="@style/BotonBlanco"
-            android:text="@string/btn_ir_tratamientos" />
+            <Button
+                android:id="@+id/btnIrRegistro"
+                style="@style/BotonMitad"
+                android:text="@string/btn_registrar" />
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/btnIrRegistroSalud"
-            style="@style/BotonBlanco"
-            android:text="@string/btn_ir_registro_salud" />
+        <TextView
+            style="@style/Seccion"
+            android:text="@string/seccion_tratamientos" />
 
-        <Button
-            android:id="@+id/btnIrRegistrosSalud"
-            style="@style/BotonBlanco"
-            android:text="@string/btn_ir_registros_salud" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnIrTratamientos"
+                style="@style/BotonMitad"
+                android:layout_marginEnd="8dp"
+                android:text="@string/btn_ir_tratamientos" />
+
+            <Button
+                android:id="@+id/btnIrTratamiento"
+                style="@style/BotonMitad"
+                android:text="@string/btn_nuevo" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Seccion"
+            android:text="@string/seccion_salud" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnIrRegistrosSalud"
+                style="@style/BotonMitad"
+                android:layout_marginEnd="8dp"
+                android:text="@string/btn_registros" />
+
+            <Button
+                android:id="@+id/btnIrRegistroSalud"
+                style="@style/BotonMitad"
+                android:text="@string/btn_nuevo" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Seccion"
+            android:text="@string/seccion_mas" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnIrHistorial"
+                style="@style/BotonMitad"
+                android:layout_marginEnd="8dp"
+                android:text="@string/btn_historial" />
+
+            <Button
+                android:id="@+id/btnIrConsejos"
+                style="@style/BotonMitad"
+                android:text="@string/btn_consejos" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
