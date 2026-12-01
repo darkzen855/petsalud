@@ -25,17 +25,21 @@ public class InicioActivity extends BaseActivity {
         tvAgenda = findViewById(R.id.tvAgenda);
         Button btnIrMascotas = findViewById(R.id.btnIrMascotas);
         Button btnIrRegistro = findViewById(R.id.btnIrRegistro);
-        Button btnIrTratamiento = findViewById(R.id.btnIrTratamiento);
         Button btnIrTratamientos = findViewById(R.id.btnIrTratamientos);
-        Button btnIrRegistroSalud = findViewById(R.id.btnIrRegistroSalud);
+        Button btnIrTratamiento = findViewById(R.id.btnIrTratamiento);
         Button btnIrRegistrosSalud = findViewById(R.id.btnIrRegistrosSalud);
+        Button btnIrRegistroSalud = findViewById(R.id.btnIrRegistroSalud);
+        Button btnIrHistorial = findViewById(R.id.btnIrHistorial);
+        Button btnIrConsejos = findViewById(R.id.btnIrConsejos);
 
         btnIrMascotas.setOnClickListener(v -> startActivity(new Intent(this, MascotasActivity.class)));
         btnIrRegistro.setOnClickListener(v -> startActivity(new Intent(this, RegistroMascotaActivity.class)));
-        btnIrTratamiento.setOnClickListener(v -> startActivity(new Intent(this, TratamientoActivity.class)));
         btnIrTratamientos.setOnClickListener(v -> startActivity(new Intent(this, TratamientosActivity.class)));
-        btnIrRegistroSalud.setOnClickListener(v -> startActivity(new Intent(this, RegistroSaludActivity.class)));
+        btnIrTratamiento.setOnClickListener(v -> startActivity(new Intent(this, TratamientoActivity.class)));
         btnIrRegistrosSalud.setOnClickListener(v -> startActivity(new Intent(this, RegistrosSaludActivity.class)));
+        btnIrRegistroSalud.setOnClickListener(v -> startActivity(new Intent(this, RegistroSaludActivity.class)));
+        btnIrHistorial.setOnClickListener(v -> startActivity(new Intent(this, MascotasActivity.class)));
+        btnIrConsejos.setOnClickListener(v -> startActivity(new Intent(this, ConsejosActivity.class)));
     }
 
     @Override

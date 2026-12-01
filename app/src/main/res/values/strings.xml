@@ -149,4 +149,18 @@
     <string name="btn_compartir">Compartir historial</string>
     <string name="titulo_compartir">Compartir historial con</string>
     <string name="label_agenda">Próximos eventos</string>
+
+    <string name="titulo_consejos">Consejos de cuidado</string>
+    <string name="btn_ver_consejos">Ver consejos</string>
+    <string name="seccion_mascotas">MASCOTAS</string>
+    <string name="seccion_tratamientos">TRATAMIENTOS</string>
+    <string name="seccion_salud">SALUD</string>
+    <string name="seccion_mas">MÁS</string>
+    <string name="btn_registrar">Registrar</string>
+    <string name="btn_nuevo">Nuevo</string>
+    <string name="btn_registros">Registros</string>
+    <string name="btn_historial">Historial</string>
+    <string name="btn_consejos">Consejos</string>
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_consejos">Consejos</string>
 </resources>

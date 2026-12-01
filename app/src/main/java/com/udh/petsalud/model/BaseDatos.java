@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class BaseDatos extends SQLiteOpenHelper {
 
     public BaseDatos(Context context) {
-        super(context, "petsalud.db", null, 4);
+        super(context, "petsalud.db", null, 5);
     }
 
     @Override
@@ -48,10 +48,31 @@ public class BaseDatos extends SQLiteOpenHelper {
                 + "detalle TEXT NOT NULL, "
                 + "proxima_fecha TEXT NOT NULL, "
                 + "FOREIGN KEY (mascota_id) REFERENCES mascotas(id))");
+
+        db.execSQL("CREATE TABLE consejos ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "especie TEXT NOT NULL, "
+                + "texto TEXT NOT NULL)");
+
+        db.execSQL("INSERT INTO consejos (especie, texto) VALUES "
+                + "('Perro', 'Sácalo a pasear al menos 30 minutos al día.'), "
+                + "('Perro', 'Desparasítalo cada 3 meses.'), "
+                + "('Perro', 'Nunca le des chocolate, uvas ni cebolla.'), "
+                + "('Gato', 'Limpia su arenero todos los días.'), "
+                + "('Gato', 'Cepilla su pelo una vez por semana.'), "
+                + "('Gato', 'Ten siempre agua fresca a su alcance.'), "
+                + "('Ave', 'Cambia el agua y la comida de la jaula a diario.'), "
+                + "('Ave', 'Evita corrientes de aire y humo cerca de la jaula.'), "
+                + "('Conejo', 'Dale heno ilimitado para cuidar sus dientes.'), "
+                + "('Conejo', 'No lo cargues de las orejas.'), "
+                + "('General', 'Lleva a tu mascota al veterinario una vez al año.'), "
+                + "('General', 'Mantén al día su carné de vacunas.'), "
+                + "('General', 'Dale una dieta adecuada a su especie y edad.')");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS consejos");
         db.execSQL("DROP TABLE IF EXISTS registros_salud");
         db.execSQL("DROP TABLE IF EXISTS tratamientos");
         db.execSQL("DROP TABLE IF EXISTS mascotas");
