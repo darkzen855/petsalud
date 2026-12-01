@@ -8,13 +8,17 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.udh.petsalud.R;
+import com.udh.petsalud.logica.ReglasRecordatorio;
 import com.udh.petsalud.logica.ReglasSalud;
 import com.udh.petsalud.model.Mascota;
 import com.udh.petsalud.model.MascotaRepositorio;
 import com.udh.petsalud.model.RegistroSalud;
 import com.udh.petsalud.model.RegistroSaludRepositorio;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class RegistroSaludActivity extends BaseActivity {
 
@@ -79,8 +83,17 @@ public class RegistroSaludActivity extends BaseActivity {
         if (hayError) return;
 
         Mascota mascota = mascotas.get(spMascota.getSelectedItemPosition());
+        String tipo = spTipo.getSelectedItem().toString();
         repositorio.agregar(new RegistroSalud(0, mascota.getId(), mascota.getNombre(),
-                spTipo.getSelectedItem().toString(), fecha, detalle, proxima));
+                tipo, fecha, detalle, proxima));
+
+        String hoy = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date());
+        if (!proxima.isEmpty() && ReglasSalud.esPendiente(proxima, hoy)) {
+            Recordatorios.programar(this, (int) (System.currentTimeMillis() / 1000),
+                    getString(R.string.notif_evento_titulo, tipo),
+                    getString(R.string.notif_evento_texto, mascota.getNombre(), tipo, proxima),
+                    ReglasRecordatorio.avisoDeFecha(proxima, System.currentTimeMillis()), 0);
+        }
 
         Toast.makeText(this, R.string.msg_registro_guardado, Toast.LENGTH_SHORT).show();
         finish();
