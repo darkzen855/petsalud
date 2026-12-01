@@ -163,4 +163,10 @@
     <string name="btn_consejos">Consejos</string>
     <string name="menu_inicio">Inicio</string>
     <string name="menu_consejos">Consejos</string>
+
+    <string name="canal_recordatorios">Recordatorios</string>
+    <string name="notif_dosis_titulo">Hora de la dosis de %1$s</string>
+    <string name="notif_dosis_texto">%1$s: %2$s</string>
+    <string name="notif_evento_titulo">Próximo evento: %1$s</string>
+    <string name="notif_evento_texto">%1$s tiene %2$s el %3$s</string>
 </resources>
