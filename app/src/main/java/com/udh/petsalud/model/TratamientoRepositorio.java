@@ -50,7 +50,7 @@ public class TratamientoRepositorio {
         return lista;
     }
 
-    public void agregar(Tratamiento t) {
+    public long agregar(Tratamiento t) {
         ContentValues v = new ContentValues();
         v.put("mascota_id", t.getMascotaId());
         v.put("medicamento", t.getMedicamento());
@@ -58,7 +58,7 @@ public class TratamientoRepositorio {
         v.put("frecuencia", t.getFrecuencia());
         v.put("recordatorio", t.isRecordatorio() ? 1 : 0);
         v.put("con_alimento", t.isConAlimento() ? 1 : 0);
-        baseDatos.getWritableDatabase().insert("tratamientos", null, v);
+        return baseDatos.getWritableDatabase().insert("tratamientos", null, v);
     }
 
     public void eliminar(long id) {
