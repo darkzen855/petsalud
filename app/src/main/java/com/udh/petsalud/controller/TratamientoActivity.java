@@ -14,6 +14,7 @@ import com.udh.petsalud.model.Mascota;
 import com.udh.petsalud.model.MascotaRepositorio;
 import com.udh.petsalud.model.Tratamiento;
 import com.udh.petsalud.model.TratamientoRepositorio;
+import com.udh.petsalud.logica.ReglasRecordatorio;
 import com.udh.petsalud.logica.ReglasTratamiento;
 
 import java.util.List;
@@ -95,7 +96,14 @@ public class TratamientoActivity extends BaseActivity {
                 swRecordatorio.isChecked(),
                 cbConAlimento.isChecked());
 
-        repositorio.agregar(tratamiento);
+        long id = repositorio.agregar(tratamiento);
+        if (tratamiento.isRecordatorio()) {
+            Recordatorios.programar(this, (int) id,
+                    getString(R.string.notif_dosis_titulo, mascota.getNombre()),
+                    getString(R.string.notif_dosis_texto, tratamiento.getMedicamento(), tratamiento.getDosis()),
+                    System.currentTimeMillis() + ReglasRecordatorio.UN_MINUTO,
+                    ReglasRecordatorio.horas(tratamiento.getFrecuencia()) * ReglasRecordatorio.UNA_HORA);
+        }
         Toast.makeText(this, R.string.msg_tratamiento_guardado, Toast.LENGTH_LONG).show();
         finish();
     }

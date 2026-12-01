@@ -52,6 +52,7 @@ public class TratamientosActivity extends BaseActivity {
                 .setMessage(getString(R.string.confirmar_eliminar_tratamiento, t.getMedicamento()))
                 .setPositiveButton(R.string.btn_eliminar, (dialog, which) -> {
                     repositorio.eliminar(t.getId());
+                    Recordatorios.cancelar(this, (int) t.getId());
                     Toast.makeText(this, R.string.msg_tratamiento_eliminado, Toast.LENGTH_SHORT).show();
                     cargarTratamientos();
                 })
