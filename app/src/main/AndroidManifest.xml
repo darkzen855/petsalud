@@ -27,6 +27,7 @@
         <activity android:name=".controller.RegistroUsuarioActivity" />
         <activity android:name=".controller.RegistroSaludActivity" />
         <activity android:name=".controller.RegistrosSaludActivity" />
+        <activity android:name=".controller.ConsejosActivity" />
 
     </application>
 </manifest>
