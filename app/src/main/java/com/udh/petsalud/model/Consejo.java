@@ -1,6 +1,11 @@
 package com.udh.petsalud.model;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "consejos")
 public class Consejo {
+    @PrimaryKey(autoGenerate = true)
     private final long id;
     private final String especie;
     private final String texto;

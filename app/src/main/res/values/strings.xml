@@ -7,15 +7,9 @@
 
     <string name="inicio_titulo">PetSalud</string>
     <string name="inicio_subtitulo">Cuida a tus mascotas en un solo lugar</string>
-    <string name="menu_mascotas">Mis mascotas</string>
-    <string name="menu_nueva_mascota">Nueva mascota</string>
-    <string name="menu_tratamiento">Nuevo tratamiento</string>
     <string name="btn_ir_mascotas">Mis mascotas</string>
-    <string name="btn_ir_registro">Registrar mascota</string>
-    <string name="btn_ir_tratamiento">Nuevo tratamiento</string>
 
     <string name="titulo_registro">Registrar mascota</string>
-    <!-- Aquí está el cambio aplicado -->
     <string name="msg_mascota_guardada">Mascota guardada correctamente.</string>
     <string name="label_nombre">Nombre</string>
     <string name="hint_nombre">Ejemplo: Rocky</string>
@@ -35,7 +29,6 @@
     <string name="error_sexo">Selecciona el sexo de la mascota</string>
     <string name="label_edad">Edad</string>
     <string name="hint_edad">Ejemplo: 3 años</string>
-    <string name="edad_no_registrada">No registrada</string>
     <string name="label_peso">Peso (kg)</string>
     <string name="hint_peso">Ejemplo: 12.5</string>
 
@@ -78,8 +71,7 @@
     <string name="recordatorio_inactivo">Sin recordatorio</string>
     <string name="titulo_eliminar_tratamiento">Eliminar tratamiento</string>
     <string name="confirmar_eliminar_tratamiento">¿Seguro que quieres eliminar %1$s?</string>
-    <string name="msg_tratamiento_eliminado">Tratamiento eliminada</string>
-    <string name="menu_tratamientos">Mis tratamientos</string>
+    <string name="msg_tratamiento_eliminado">Tratamiento eliminado</string>
     <string name="btn_ir_tratamientos">Mis tratamientos</string>
 
     <string name="titulo_crear_cuenta">Crear cuenta</string>
@@ -139,11 +131,6 @@
     <string name="titulo_eliminar_registro">Eliminar registro</string>
     <string name="confirmar_eliminar_registro">¿Seguro que quieres eliminar este registro de %1$s?</string>
     <string name="msg_registro_eliminado">Registro eliminado</string>
-    <string name="menu_registro_salud">Nuevo registro de salud</string>
-    <string name="menu_registros_salud">Registros de salud</string>
-
-    <string name="btn_ir_registro_salud">Nuevo registro de salud</string>
-    <string name="btn_ir_registros_salud">Registros de salud</string>
 
     <string name="label_historial">Historial</string>
     <string name="btn_compartir">Compartir historial</string>
@@ -163,6 +150,7 @@
     <string name="btn_consejos">Consejos</string>
     <string name="menu_inicio">Inicio</string>
     <string name="menu_consejos">Consejos</string>
+    <string name="msg_sin_conexion">Sin conexión: se muestran los consejos guardados</string>
 
     <string name="canal_recordatorios">Recordatorios</string>
     <string name="notif_dosis_titulo">Hora de la dosis de %1$s</string>

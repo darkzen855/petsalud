@@ -1,12 +1,20 @@
 package com.udh.petsalud.model;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "mascotas")
 public class Mascota {
+    @PrimaryKey(autoGenerate = true)
     private final long id;
     private final String nombre;
     private final String especie;
     private final String raza;
     private final String sexo;
     private final String edad;
+    @ColumnInfo(name = "peso")
     private final double pesoKg;
 
     public Mascota(long id, String nombre, String especie, String raza, String sexo, String edad, double pesoKg) {
@@ -19,6 +27,7 @@ public class Mascota {
         this.pesoKg = pesoKg;
     }
 
+    @Ignore
     public Mascota(String nombre, String especie, String raza, String sexo, String edad, double pesoKg) {
         this(0, nombre, especie, raza, sexo, edad, pesoKg);
     }

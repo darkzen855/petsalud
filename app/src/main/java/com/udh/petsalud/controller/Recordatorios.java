@@ -28,7 +28,7 @@ public class Recordatorios {
         intent.putExtra("repetir", repetir);
         PendingIntent alarma = PendingIntent.getBroadcast(context, codigo, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        context.getSystemService(AlarmManager.class).set(AlarmManager.RTC_WAKEUP, cuando, alarma);
+        context.getSystemService(AlarmManager.class).setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cuando, alarma);
     }
 
     public static void cancelar(Context context, int codigo) {
